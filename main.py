@@ -41,7 +41,7 @@ def index():
 			"colunas_categoricas":", ".join(df.select_dtypes('object').columns.tolist()),
 			"todas_colunas":df.columns.tolist()
 			}
-			print('veio ate aqui 0')
+
 
 			# Converter as primeiras 5 linhas para HTML (com classes do Materialize)
 			tabela_html = df.head(10).to_html(classes='highlight responsive-table centered')
@@ -55,7 +55,7 @@ def gerar_grafico():
 	col_y = config.get("col_y")
 	tipo_grafico = config.get('tipo')
 	global df
-	print(col_x, col_y, tipo_grafico)
+
 
 	# verificando se o valor foi realmente salvo na na variavel global
 	if df is None:
@@ -67,33 +67,32 @@ def gerar_grafico():
 	# vamos analisar as condições começando se os dados são iguais
 	if col_x == col_y:
 		if pd.api.types.is_numeric_dtype(df[col_x]):
-			print('Tipos numericos histograma')
 			fig = px.histogram(df, x=col_x, template='plotly_white')
 		else:
 			# contagem do valor categorico
-			print('contagem valores categoricos')
+
 			contagem = df[col_x].value_counts().reset_index()
 			contagem.columns = [col_x, "frequencia"]
 			fig = px.bar(contagem, x=col_x, y="frequencia", title=f"Contagem de {col_x}", template="plotly_white")
 	elif pd.api.types.is_numeric_dtype(df[col_x]):
 		if pd.api.types.is_numeric_dtype(df[col_y]):
 			fig = px.scatter(df, x=col_x, y=col_y, template="plotly_white")
-			print('Tipos numericos, sctaerplot')
+
 		else:
 			fig = px.bar(df, x=col_x, y=col_y, template="plotly_white")
-			print('um numerico outro categorio, grafico de barra')
+
 
 	elif pd.api.types.is_numeric_dtype(df[col_y]):
 		if pd.api.types.is_numeric_dtype(df[col_x]):
 			fig = px.scatter(df, x=col_x, y=col_y, template="plotly_white")
-			print('Tipos numericos, sctaerplot')
+
 		else:
 			fig = px.bar(df, x=col_y, y=col_x, template="plotly_white")
-			print('um numerico outro categorio, grafico de barra')
+
 
 	else:
 		fig = px.bar(df, x=col_x, color=col_y, template="plotly_white")
-		print('ambos numericos, mas diferentes tipos')
+
 
 	grap = json.dumps(fig, cls= plotly.utils.PlotlyJSONEncoder)
 	return jsonify(json.loads(grap))
