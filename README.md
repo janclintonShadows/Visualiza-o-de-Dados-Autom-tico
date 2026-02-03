@@ -44,7 +44,7 @@ O objetivo é facilitar a análise exploratória de dados de forma rápida e int
    cd Visualiza-o-de-Dados-Autom-tico
 
 ## 🛠️ Como Executar
-1. Instale as dependências: `pip install flask pandas plotly`
+1. Instale as dependências: `pip install -r requirements.txt`
 2. Execute a aplicação: `python app.py`
 3. Aceda a `http://localhost:5000`
 

@@ -17,6 +17,7 @@ def index():
 	data_info = None
 	tabela_html = None
 	graphJSON = None
+	desc = None
 	global df
 
 
@@ -46,7 +47,10 @@ def index():
 			# Converter as primeiras 5 linhas para HTML (com classes do Materialize)
 			tabela_html = df.head(10).to_html(classes='highlight responsive-table centered')
 
-	return render_template('index.html', info=data_info, table=tabela_html)
+			# criar uma tabela com datafra.describe
+			desc = json.loads(df.nunique().to_json())
+
+	return render_template('index.html', info=data_info, table=tabela_html, describe=desc)
 
 @app.route("/gerar_grafico", methods= ['POST'])
 def gerar_grafico():
@@ -63,6 +67,11 @@ def gerar_grafico():
 
 	# recupera os dados da sessão
 	# df = pd.read_json(session.get('data'))
+
+	# vamos analisar caso n receba as colunas x e y.
+	if not col_x or not col_y:
+		return jsonify({"error": "Colunas não selecionadas"}), 400
+
 
 	# vamos analisar as condições começando se os dados são iguais
 	if col_x == col_y:
@@ -95,8 +104,7 @@ def gerar_grafico():
 
 
 	grap = json.dumps(fig, cls= plotly.utils.PlotlyJSONEncoder)
-	return jsonify(json.loads(grap))
- # devolve apenas o json do grafico
+	return jsonify(json.loads(grap)) # devolve apenas o json do grafico
 
 
 

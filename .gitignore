@@ -1,2 +1,5 @@
-static/
 *.csv
+*.pynb
+*.ipy
+*.ipynb*
+*.pynb*
