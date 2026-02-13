@@ -4,6 +4,7 @@ import io
 import json
 import plotly
 import plotly.express as px
+from utils.func_utils import get_info
 
 
 app = Flask(__name__)
@@ -34,23 +35,13 @@ def index():
 			# print(file.filename, file)
 
 			# PRocessamento de Dados: e gerar estatisticas rápidas e básicas
-			data_info = {
-			"linhas": df.shape[0],
-			'colunas': df.shape[1],
-			'nomes_colunas': ", ".join(df.columns.tolist()),
-			"colunas_numericas":", ".join(df.select_dtypes('number').columns.tolist()),
-			"colunas_categoricas":", ".join(df.select_dtypes('object').columns.tolist()),
-			"todas_colunas":df.columns.tolist()
-			}
+			data_info = get_info(df)
 
 
 			# Converter as primeiras 5 linhas para HTML (com classes do Materialize)
 			tabela_html = df.head(10).to_html(classes='highlight responsive-table centered')
 
-			# criar uma tabela com datafra.describe
-			desc = json.loads(df.nunique().to_json())
-
-	return render_template('index.html', info=data_info, table=tabela_html, describe=desc)
+	return render_template('index.html', info=data_info, table=tabela_html)
 
 @app.route("/gerar_grafico", methods= ['POST'])
 def gerar_grafico():

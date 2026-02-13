@@ -40,37 +40,93 @@
         </form>
     </div>
 
-        {% if info %}
-        <div class="row">
-            <div class="col s12 m3">
-                <div class="card-panel blue lighten-5" style="overflow-x:auto;">
-                    <h5>Resumo do Dataset</h5>
-                    <p><b>Linhas:</b> {{ info.linhas }}</p>
-                    <p><b>Colunas:</b> {{ info.colunas }}</p>
-                    <p><b>Nome das colunas:</b> {{ info.nomes_colunas }}</p>
-                    <p><b>dados quantitativos:</b> {{ info.colunas_numericas }}</p>
-                    <p><b>dados qualitativos:</b> {{ info.colunas_categoricas }}</p>
-                </div>
-            </div>
-            <div class="col s12 m9">
-                <div class="card-panel">
-                    <h6>Amostra dos Dados (Primeiras 10 linhas)</h6>
-                    <div style="overflow-x: auto;">
-                        {{ table | safe }}
-                    </div>
-                </div>
-            </div>
-        </div>
-        {% endif %}
-    </div>
+    <!-- KPI row -->
+    {% if info %}
+    <div class="row" style="margin-top:20px;">
 
-    {% if describe %}
-    <div class="container">
+      <div class="col s12 m3">
+        <div class="card-panel blue lighten-5">
+          <h6 class="blue-text text-darken-2">Linhas</h6>
+          <h4 class="center">{{ info.linhas }}</h4>
+        </div>
+      </div>
+
+      <div class="col s12 m3">
+        <div class="card-panel blue lighten-5">
+          <h6 class="blue-text text-darken-2">Colunas</h6>
+          <h4 class="center">{{ info.colunas }}</h4>
+        </div>
+      </div>
+
+      <div class="col s12 m3">
+        <div class="card-panel blue lighten-5">
+          <h6 class="blue-text text-darken-2">Missing</h6>
+          <h4 class="center">{{ info.missing }} <small class="blue-text">({{ info.missing_pct }}%)</small></h4>
+        </div>
+      </div>
+
+      <div class="col s12 m3">
+        <div class="card-panel blue lighten-5">
+          <h6 class="blue-text text-darken-2">Colunas Numéricas</h6>
+          <h5 class="center">{{ info.colunas_numericas|length }}</h5>
+        </div>
+      </div>
+
+      </div>
+      <div class="row" style="margin-top:5px;">
+
+          <div class="col s12 m3">
+            <div class="card-panel blue lighten-5">
+              <h6 class="blue-text text-darken-2">Colunas Categóricas</h6>
+              <h5 class="center">{{ info.colunas_categoricas|length }}</h5>
+              <small class="black-text">{{ info.colunas_categoricas }}</small>
+            </div>
+          </div>
+          
+          <div class="col s12 m3">
+            <div class="card-panel blue lighten-5">
+              <h6 class="blue-text text-darken-2">Colunas Numéricas</h6>
+              <h5 class="center">{{ info.colunas_numericas|length }}</h5>
+              <small class="black-text">{{ info.colunas_numericas }}</small>
+            </div>
+          </div>
+
+          <div class="col s12 m3">
+            <div class="card-panel blue lighten-5">
+              <h6 class="blue-text text-darken-2">Colunas Booleanas</h6>
+              <h5 class="center">{{ info.colunas_booleanas|length }}</h5>
+              <small class="black-text">{{ info.colunas_booleanas }}</small>
+            </div>
+          </div>
+
+          <div class="col s12 m3">
+            <div class="card-panel blue lighten-5">
+              <h6 class="blue-text text-darken-2">Outros tipos de dados</h6>
+              <h5 class="center">{{ info.outros|length }}</h5>
+              <small class="black-text">{{ info.outros }}</small>
+            </div>
+          </div>
+      </div>
+
+      <!-- Amostra dos dados -->
+    <div class="row">
+        <div class="col s12 m8 right">
+        <div class="card centered-card">
+          <div class="card-content" style="overflow-x:auto;">
+            <h6 class="center">Primeiras 10 linhas</h6>
+            <div>
+              {{ table|safe }}
+            </div>
+          </div>
+          </div>
+        </div>
+
+        <div class="col s12 m4 left">
         <div class="card">
             <div class="card-content" style="overflow-x:auto;">
-                <h3 class="center">Valores unicos</h3>
+                <h6 class="center">Valores unicos</h6>
                 <table>
-                {% for k,v in describe.items() %}
+                {% for k,v in info.nunique.items() %}
                 <tr>
                     <th>{{k}}</th>
                     <td>{{v}}</td>
@@ -79,7 +135,9 @@
                 </table>
             </div>
         </div>
+        </div>
     </div>
+
     {% endif %}
 
 

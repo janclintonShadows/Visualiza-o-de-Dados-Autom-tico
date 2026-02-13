@@ -1,3 +1,16 @@
 .no-overflow{
 	overflow-x: auto;
 }
+/* static/style.css */
+.card-panel h4, .card-panel h5 {
+  margin: 0;
+}
+.card-panel h6 {
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+table.striped {
+  width: 100%;
+  table-layout: auto;
+  word-break: break-word;
+}
