@@ -4,7 +4,7 @@ import io
 import json
 import plotly
 import plotly.express as px
-from utils.func_utils import get_info
+from utils.func_utils import get_info, get_decribe_all_html
 
 
 app = Flask(__name__)
@@ -36,12 +36,13 @@ def index():
 
 			# PRocessamento de Dados: e gerar estatisticas rápidas e básicas
 			data_info = get_info(df)
+			describe = get_decribe_all_html(df)
 
 
 			# Converter as primeiras 5 linhas para HTML (com classes do Materialize)
 			tabela_html = df.head(10).to_html(classes='highlight responsive-table centered')
 
-	return render_template('index.html', info=data_info, table=tabela_html)
+	return render_template('index.html', info=data_info, table=tabela_html, describe = describe)
 
 @app.route("/gerar_grafico", methods= ['POST'])
 def gerar_grafico():
@@ -67,7 +68,7 @@ def gerar_grafico():
 	# vamos analisar as condições começando se os dados são iguais
 	if col_x == col_y:
 		if pd.api.types.is_numeric_dtype(df[col_x]):
-			fig = px.histogram(df, x=col_x, template='plotly_white')
+			fig = px.histogram(df, x=col_x, template='plotly_white', title=f"Contagem de {col_x}")
 		else:
 			# contagem do valor categorico
 
@@ -76,7 +77,7 @@ def gerar_grafico():
 			fig = px.bar(contagem, x=col_x, y="frequencia", title=f"Contagem de {col_x}", template="plotly_white")
 	elif pd.api.types.is_numeric_dtype(df[col_x]):
 		if pd.api.types.is_numeric_dtype(df[col_y]):
-			fig = px.scatter(df, x=col_x, y=col_y, template="plotly_white")
+			fig = px.scatter(df, x=col_x, y=col_y, template="plotly_white", title=f"Distribuição de {col_x} vs {col_y}")
 
 		else:
 			fig = px.bar(df, x=col_x, y=col_y, template="plotly_white")
@@ -84,7 +85,7 @@ def gerar_grafico():
 
 	elif pd.api.types.is_numeric_dtype(df[col_y]):
 		if pd.api.types.is_numeric_dtype(df[col_x]):
-			fig = px.scatter(df, x=col_x, y=col_y, template="plotly_white")
+			fig = px.scatter(df, x=col_x, y=col_y, template="plotly_white", title=f"Distribuição de {col_x} vs {col_y}")
 
 		else:
 			fig = px.bar(df, x=col_y, y=col_x, template="plotly_white")
